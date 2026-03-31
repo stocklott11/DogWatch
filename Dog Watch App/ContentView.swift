@@ -1,10 +1,3 @@
-//
-//  ContentView.swift
-//  Dog Watch App
-//
-//  Created by Stockton Lott on 2/4/26.
-//
-
 import SwiftUI
 import CoreData
 

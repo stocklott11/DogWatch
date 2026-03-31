@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		2B3C99272F51F9EA0063E59A /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 2B3C99262F51F9EA0063E59A /* FirebaseAuth */; };
+		2B3C99292F51F9F60063E59A /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2B3C99282F51F9F60063E59A /* FirebaseCore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		2BCEB0232F33F6BA0068F0E5 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -52,6 +57,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2B3C99292F51F9F60063E59A /* FirebaseCore in Frameworks */,
+				2B3C99272F51F9EA0063E59A /* FirebaseAuth in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -72,12 +79,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		2B3C99252F51F9EA0063E59A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		2BCEB0072F33F6B80068F0E5 = {
 			isa = PBXGroup;
 			children = (
 				2BCEB0122F33F6B80068F0E5 /* Dog Watch App */,
 				2BCEB0252F33F6BA0068F0E5 /* Dog Watch AppTests */,
 				2BCEB02F2F33F6BA0068F0E5 /* Dog Watch AppUITests */,
+				2B3C99252F51F9EA0063E59A /* Frameworks */,
 				2BCEB0112F33F6B80068F0E5 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -112,6 +127,8 @@
 			);
 			name = "Dog Watch App";
 			packageProductDependencies = (
+				2B3C99262F51F9EA0063E59A /* FirebaseAuth */,
+				2B3C99282F51F9F60063E59A /* FirebaseCore */,
 			);
 			productName = "Dog Watch App";
 			productReference = 2BCEB0102F33F6B80068F0E5 /* Dog Watch App.app */;
@@ -195,6 +212,9 @@
 			);
 			mainGroup = 2BCEB0072F33F6B80068F0E5;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				2B97D4A02F51F70C005C7276 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 2BCEB0112F33F6B80068F0E5 /* Products */;
 			projectDirPath = "";
@@ -570,6 +590,30 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		2B97D4A02F51F70C005C7276 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.10.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2B3C99262F51F9EA0063E59A /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2B97D4A02F51F70C005C7276 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		2B3C99282F51F9F60063E59A /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2B97D4A02F51F70C005C7276 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 2BCEB0082F33F6B80068F0E5 /* Project object */;
 }
