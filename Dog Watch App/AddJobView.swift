@@ -5,7 +5,7 @@ struct AddJobView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
 
-    @Query(sort: [SortDescriptor(\DWInventoryItem.category), SortDescriptor(\DWInventoryItem.name)])
+    @Query(sort: [SortDescriptor(\DWInventoryItem.category, order: .forward), SortDescriptor(\DWInventoryItem.name, order: .forward)])
     private var inventoryItems: [DWInventoryItem]
 
     let customer: Customer

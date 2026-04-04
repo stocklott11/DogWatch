@@ -57,29 +57,33 @@ struct CustomerDetailView: View {
                         .foregroundStyle(.secondary)
                 } else {
                     ForEach(customer.jobs.sorted(by: { $0.date > $1.date })) { job in
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(job.jobType)
-                                .font(.headline)
+                        NavigationLink(destination: JobDetailView(job: job)) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(job.jobType)
+                                    .font(.headline)
 
-                            Text(job.date, style: .date)
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
-
-                            if !job.materialsUsed.isEmpty {
-                                Text("Materials used: \(job.materialsUsed.count)")
-                                    .font(.caption)
+                                Text(job.date, style: .date)
+                                    .font(.subheadline)
                                     .foregroundStyle(.secondary)
-                            }
 
-                            let trimmedNotes = job.notes.trimmingCharacters(in: .whitespacesAndNewlines)
-                            if !trimmedNotes.isEmpty {
-                                Text(trimmedNotes)
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                    .lineLimit(2)
+                                if !job.materialsUsed.isEmpty {
+                                    if let first = job.materialsUsed.first?.inventoryItem?.name {
+                                        Text("Used: \(first)\(job.materialsUsed.count > 1 ? " + more" : "")")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                }
+
+                                let trimmedNotes = job.notes.trimmingCharacters(in: .whitespacesAndNewlines)
+                                if !trimmedNotes.isEmpty {
+                                    Text(trimmedNotes)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                        .lineLimit(2)
+                                }
                             }
+                            .padding(.vertical, 4)
                         }
-                        .padding(.vertical, 4)
                     }
                 }
 
